@@ -21,10 +21,10 @@ const tr = t.roadmap;
 const arcs = await getResolvedRoadmap(lang);
 const stats = getRoadmapStats(arcs);
 
-const statusLabels: Record<RoadmapStatus, string> = {
+// Le tappe in programma non hanno etichetta: si segnala solo cosa è in lavorazione.
+const statusLabels: Partial<Record<RoadmapStatus, string>> = {
   published: tr.status.published,
   "in-progress": tr.status.inProgress,
-  planned: tr.status.planned,
 };
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Three questions disguised as one"
 description: "Twenty-two seconds to open the most important page in the system, and none of the three problems was the one it looked like."
-pubDate: 2026-09-09
+pubDate: 2026-12-29
 translationKey: "three-questions-disguised-as-one"
 focus: ["tech"]
 authors: ["marco-mariotti"]
@@ -10,7 +10,6 @@ cover: "../../../assets/covers/three-questions-disguised-as-one.png"
 coverAlt: "The First Draft cover: three overlapping circles (tech, human and AI) meeting at a bright point, with the title 'Three questions disguised as one' underlined by hand like a proofreading mark."
 openQuestions:
   - question: "How many other levers stay invisible until you separate the domains of something you believed was one?"
-draft: true
 ---
 
 There is a precise moment when that page gets opened. Not out of curiosity and not at random: a warning has arrived, by email or by text, saying there is something to deal with. Whoever gets it signs into the system and goes straight there, because that is the page where you see what is going on and decide what to do.

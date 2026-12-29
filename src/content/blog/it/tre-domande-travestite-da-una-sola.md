@@ -1,7 +1,7 @@
 ---
 title: "Tre domande travestite da una sola"
 description: "Ventidue secondi per aprire la pagina più importante del sistema, e nessuno dei tre problemi era quello che sembrava."
-pubDate: 2026-09-09
+pubDate: 2026-12-29
 translationKey: "three-questions-disguised-as-one"
 focus: ["tech"]
 authors: ["marco-mariotti"]
@@ -10,7 +10,6 @@ cover: "../../../assets/covers/tre-domande-travestite-da-una-sola.png"
 coverAlt: "Copertina di The First Draft: tre cerchi sovrapposti (tech, human e AI) che si incontrano in un punto luminoso, con il titolo 'Tre domande travestite da una sola' sottolineato a mano come una correzione di bozza."
 openQuestions:
   - question: "Quante altre leve restano invisibili finché non separi i domini di una cosa che credevi una sola?"
-draft: true
 ---
 
 C'è un momento preciso in cui quella pagina viene aperta. Non per curiosità e non a caso: è arrivato un avviso, via email o via SMS, che dice che c'è qualcosa da gestire. Chi lo riceve entra nel sistema e va lì, perché è la pagina da cui si vede cosa sta succedendo e si decide cosa fare.

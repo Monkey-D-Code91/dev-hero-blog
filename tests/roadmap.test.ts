@@ -15,7 +15,11 @@ vi.mock("astro:content", () => ({
   },
 }));
 
-import { getResolvedRoadmap, getRoadmapStats } from "../src/utils/roadmap";
+import {
+  getResolvedRoadmap,
+  getRoadmapStats,
+  getUpcomingItems,
+} from "../src/utils/roadmap";
 
 describe("getResolvedRoadmap (ereditarietà roadmap→blog)", () => {
   it("la tappa collegata a un post pubblicato eredita titolo, data e URL dal post", async () => {
@@ -34,27 +38,27 @@ describe("getResolvedRoadmap (ereditarietà roadmap→blog)", () => {
     expect(pipeline.href).toBeUndefined();
   });
 
-  it("data esatta solo per pubblicati e prossima tappa; le altre degradano a mese", async () => {
-    const [arc] = await getResolvedRoadmap("it");
-    const [published, next, future] = arc.items;
-    expect(published.dateLabel).toBe("4 luglio 2026");
-    expect(next.dateLabel).toBe("3 agosto 2026");
-    // La tappa futura mostra solo "mese anno", senza giorno.
-    expect(future.dateLabel).toBe("settembre 2026");
+  it("solo le tappe pubblicate mostrano una data", async () => {
+    const items = (await getResolvedRoadmap("it")).flatMap((a) => a.items);
+    expect(items[0].dateLabel).toBe("4 luglio 2026");
+    const unpublished = items.filter((i) => i.status !== "published");
+    expect(unpublished).toHaveLength(4);
+    expect(unpublished.every((i) => i.dateLabel === undefined)).toBe(true);
   });
 
-  it("ogni capitolo mostra la data esatta della PROPRIA prossima tappa", async () => {
-    const [arcI, arcII] = await getResolvedRoadmap("it");
-    // La prossima del capitolo II (20 agosto) e' piu' lontana della prossima
-    // del capitolo I (3 agosto): con la regola globale sarebbe degradata a
-    // mese. I capitoli corrono in parallelo, quindi deve restare esatta.
-    expect(arcI.items[1].dateLabel).toBe("3 agosto 2026");
-    expect(arcII.items[0].dateLabel).toBe("20 agosto 2026");
-  });
-
-  it("dopo la prossima tappa, le altre del capitolo degradano comunque a mese", async () => {
+  it("senza indicazioni, in ogni capitolo è in lavorazione la prossima per data", async () => {
     const [, arcII] = await getResolvedRoadmap("it");
-    expect(arcII.items[1].dateLabel).toBe("ottobre 2026");
+    // Nel fixture sono entrambe "planned".
+    expect(arcII.items.map((i) => i.status)).toEqual(["in-progress", "planned"]);
+  });
+
+  it("uno status in-progress esplicito vince sulla prossima per data", async () => {
+    const [arc] = await getResolvedRoadmap("it");
+    expect(arc.items.map((i) => i.status)).toEqual([
+      "published",
+      "planned",
+      "in-progress",
+    ]);
   });
 
   it("un capitolo senza tappe non rompe la risoluzione e ha progresso 0 su 0", async () => {
@@ -80,5 +84,16 @@ describe("getRoadmapStats", () => {
     // Aggregato su TUTTI i capitoli: 2 del primo + 2 del secondo.
     expect(stats.pipelineCount).toBe(4);
     expect(stats.signatures).toBe(2);
+  });
+});
+
+describe("getUpcomingItems", () => {
+  it("mette prima le tappe in lavorazione, poi le altre, ognuna per data", async () => {
+    const arcs = await getResolvedRoadmap("it");
+    expect(getUpcomingItems(arcs, 3).map((i) => i.title)).toEqual([
+      "Prossima del secondo capitolo",
+      "Tappa futura",
+      "Tappa imminente",
+    ]);
   });
 });

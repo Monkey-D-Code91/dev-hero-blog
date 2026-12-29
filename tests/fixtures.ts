@@ -104,19 +104,18 @@ export const roadmapFixtures = [
           collaborator: false,
         },
         {
-          // Prossima tappa in uscita: data esatta.
+          // Prima per data, ma non in lavorazione: lo è, per scelta, la successiva.
           title: "Tappa imminente",
           date: new Date("2026-08-03"),
-          status: "in-progress",
+          status: "planned",
           focus: ["Human", "AI"],
           authorName: "Marco Mariotti",
           collaborator: false,
         },
         {
-          // Tappa futura: data degradata a "mese anno".
           title: "Tappa futura",
           date: new Date("2026-09-12"),
-          status: "planned",
+          status: "in-progress",
           focus: ["Human"],
           authorName: "Fabio Ziliani",
           collaborator: true,
@@ -127,9 +126,8 @@ export const roadmapFixtures = [
   },
   {
     // Secondo capitolo: corre in PARALLELO al primo, con cadenza propria.
-    // Serve a verificare che la data esatta sia calcolata per capitolo:
-    // la sua prossima tappa (2026-08-20) e' piu' lontana di quella del
-    // capitolo I (2026-08-03), ma deve comunque mostrare il giorno.
+    // Nessuna tappa e' marcata "in-progress": deve diventarlo la prossima
+    // per data, indipendentemente dal capitolo I.
     id: "it/arco-2",
     data: {
       arcKey: "arco-2",

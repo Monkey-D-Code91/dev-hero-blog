@@ -212,7 +212,7 @@ const roadmap = defineCollection({
       title: z.string(),
       /** Occhiello narrativo dell'arco (1-2 frasi). */
       lead: z.string(),
-      /** Periodo indicativo dell'arco (es. "Lug – Set 2026"). */
+      /** Quando è partito l'arco (es. "Da luglio 2026"), mai una fine prevista. */
       period: z.string(),
       /** Firma dell'arco (es. "a firma Marco", "arco corale"). */
       signature: z.string(),
@@ -227,10 +227,11 @@ const roadmap = defineCollection({
               postTranslationKey: z.string().optional(),
               /** Titolo manuale — obbligatorio per le tappe non collegate a un post. */
               title: z.string().optional(),
-              /** Data indicativa ISO (YYYY-MM-DD). La granularità di visualizzazione
-               *  è decisa a runtime: esatta per i pubblicati e per la prossima tappa,
-               *  altrimenti degradata a mese. */
+              /** Data indicativa ISO (YYYY-MM-DD). Per le tappe non pubblicate non
+               *  viene mai mostrata: serve solo a ordinarle. */
               date: z.coerce.date(),
+              /** `in-progress` è facoltativo: se in un arco nessuna tappa lo dichiara,
+               *  viene assegnato alla prossima per data (vedi `utils/roadmap`). */
               status: z.enum(["published", "in-progress", "planned"]),
               /** Focus tematico (es. ["Tech", "AI"]). */
               focus: z.array(z.string()).default([]),
