@@ -4,7 +4,7 @@ order: 2
 numeral: "II"
 title: Progettare il loop uomo-AI
 lead: 'Dalla disciplina personale al sistema. Non più "io e il codice", ma io che progetto il loop dev↔AI e ne rendo il contesto un asset di prima classe.'
-period: Ott – Nov 2026
+period: Prossimamente
 signature: a firma Marco
 items:
   - title: The new loop

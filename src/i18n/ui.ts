@@ -234,7 +234,6 @@ export const ui = {
       status: {
         published: "Pubblicato",
         inProgress: "In lavorazione",
-        planned: "In programma",
       },
       progressCaption: (done: number, total: number) =>
         `${done} di ${total} pubblicati`,
@@ -477,7 +476,6 @@ export const ui = {
       status: {
         published: "Published",
         inProgress: "In progress",
-        planned: "Planned",
       },
       progressCaption: (done: number, total: number) =>
         `${done} of ${total} published`,

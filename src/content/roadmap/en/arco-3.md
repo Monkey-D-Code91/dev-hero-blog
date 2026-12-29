@@ -4,7 +4,7 @@ order: 3
 numeral: "III"
 title: AI and music
 lead: "A circle in four pieces: where a song lives, whether the true must be serious, how much of the authentic was already a formula, and where value comes from. The same questions as the blog, asked from the side of sound."
-period: Sep – Nov 2026
+period: Since September 2026
 signature: written by Fabio
 items:
   - postTranslationKey: where-a-song-lives-when-you-listen

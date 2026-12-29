@@ -10,7 +10,7 @@ import RoadmapProgress from "./RoadmapProgress.astro";
  */
 interface Props {
   arc: ResolvedArc;
-  statusLabels: Record<RoadmapStatus, string>;
+  statusLabels: Partial<Record<RoadmapStatus, string>>;
   progressCaption: string;
   progressAria: string;
 }

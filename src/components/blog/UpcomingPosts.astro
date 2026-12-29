@@ -6,7 +6,7 @@ import { useTranslations } from "../../i18n/utils";
 /**
  * Pannello "In arrivo" dell'indice blog: le prossime tappe NON pubblicate
  * della roadmap editoriale (dati risolti a build-time da `utils/roadmap`).
- * Comunica la cadenza e riempie lo spazio quando gli articoli sono pochi.
+ * Mostra lo stato, mai una data prevista, e riempie lo spazio quando gli articoli sono pochi.
  */
 interface Props {
   items: ResolvedItem[];
@@ -33,16 +33,10 @@ const roadmapUrl = lang === "it" ? "/roadmap/" : "/en/roadmap/";
     {
       items.map((item) => (
         <li class="border-b border-border pb-4 last:border-b-0 last:pb-0">
-          <p class="text-xs text-muted">
-            {item.dateLabel}
-            <span class="mx-1 opacity-50" aria-hidden="true">
-              ·
-            </span>
-            {item.status === "in-progress"
-              ? t.roadmap.status.inProgress
-              : t.roadmap.status.planned}
-          </p>
-          <p class="mt-1 font-medium leading-snug text-text">{item.title}</p>
+          {item.status === "in-progress" && (
+            <p class="mb-1 text-xs text-muted">{t.roadmap.status.inProgress}</p>
+          )}
+          <p class="font-medium leading-snug text-text">{item.title}</p>
           <p class="mt-1 text-xs text-muted">{item.authorName}</p>
         </li>
       ))

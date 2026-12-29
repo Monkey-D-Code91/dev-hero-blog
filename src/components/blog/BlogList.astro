@@ -1,7 +1,7 @@
 ---
 import type { ProcessedPost } from "../../utils/blog";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
-import { getResolvedRoadmap } from "../../utils/roadmap";
+import { getResolvedRoadmap, getUpcomingItems } from "../../utils/roadmap";
 import PostCard from "./PostCard.astro";
 import TagFilterBar from "./TagFilterBar.astro";
 import UpcomingPosts from "./UpcomingPosts.astro";
@@ -17,11 +17,7 @@ const t = useTranslations(lang);
 // Prossime uscite dalla roadmap editoriale (tappe non ancora pubblicate),
 // per il pannello "In arrivo" accanto al pezzo in evidenza.
 const arcs = await getResolvedRoadmap(lang);
-const upcoming = arcs
-  .flatMap((arc) => arc.items)
-  .filter((item) => item.status !== "published")
-  .sort((a, b) => a.isoDate.localeCompare(b.isoDate))
-  .slice(0, 3);
+const upcoming = getUpcomingItems(arcs, 3);
 
 const [featuredPost, ...restPosts] = posts;
 const hasUpcoming = upcoming.length > 0;

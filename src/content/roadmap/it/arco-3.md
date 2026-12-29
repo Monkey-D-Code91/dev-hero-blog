@@ -4,7 +4,7 @@ order: 3
 numeral: "III"
 title: AI e musica
 lead: "Un cerchio in quattro pezzi: dove vive una canzone, se il vero debba essere serio, quanto dell'autentico era già una formula, e da dove nasce il valore. Le stesse domande del blog, poste dal lato del suono."
-period: Set – Nov 2026
+period: Da settembre 2026
 signature: a firma Fabio
 items:
   - postTranslationKey: where-a-song-lives-when-you-listen

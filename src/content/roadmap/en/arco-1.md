@@ -4,7 +4,7 @@ order: 1
 numeral: "I"
 title: The discipline of generated code
 lead: From controlling code to reading it, to the edge of what we won't delegate. An arc on personal discipline in the age of AI.
-period: Jul – Oct 2026
+period: Since July 2026
 signature: written by Marco
 items:
   - postTranslationKey: in-praise-of-the-rough-idea
@@ -34,7 +34,7 @@ items:
     authorName: Marco Mariotti
   - title: "Case study: 22s → 1.1s"
     date: 2026-09-19
-    status: planned
+    status: in-progress
     focus: [Tech]
     authorName: Marco Mariotti
   - title: The hidden cost of code you didn't write

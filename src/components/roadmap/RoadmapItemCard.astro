@@ -4,22 +4,19 @@ import type { ResolvedItem } from "../../utils/roadmap";
 /**
  * Card di una singola tappa (articolo) della roadmap.
  * Lo stato è comunicato da colore + etichetta testuale (WCAG 1.4.1).
+ * La data compare solo sulle tappe pubblicate.
  * Il titolo è link solo se la tappa è pubblicata e collegata a un post.
  */
 interface Props {
   item: ResolvedItem;
-  statusLabel: string;
+  /** Assente per le tappe in programma: la card mostra solo il titolo. */
+  statusLabel?: string;
 }
 
 const { item, statusLabel } = Astro.props;
 const { status, collaborator } = item;
 
-const statusColor =
-  status === "published"
-    ? "text-accent"
-    : status === "in-progress"
-      ? "text-accent-2"
-      : "text-muted";
+const statusColor = status === "published" ? "text-accent" : "text-accent-2";
 ---
 
 <article
@@ -31,14 +28,21 @@ const statusColor =
     status === "published" && "border-border bg-surface-2 hover:border-accent/40",
   ]}
 >
-  <div class="flex items-center justify-between gap-3">
-    <span class:list={["text-xs font-semibold", statusColor]}>
-      {status === "published" && <span aria-hidden="true">✓ </span>}{statusLabel}
-    </span>
-    <span class="whitespace-nowrap text-xs text-muted">{item.dateLabel}</span>
-  </div>
+  {
+    statusLabel && (
+      <div class="flex items-center justify-between gap-3">
+        <span class:list={["text-xs font-semibold", statusColor]}>
+          {status === "published" && <span aria-hidden="true">✓ </span>}
+          {statusLabel}
+        </span>
+        {item.dateLabel && (
+          <span class="whitespace-nowrap text-xs text-muted">{item.dateLabel}</span>
+        )}
+      </div>
+    )
+  }
 
-  <h3 class="mt-2 text-sm font-semibold leading-snug">
+  <h3 class:list={["text-sm font-semibold leading-snug", statusLabel && "mt-2"]}>
     {
       item.href ? (
         <a
