@@ -27,15 +27,15 @@ items:
     status: published
     focus: [Tech, AI]
     authorName: Marco Mariotti
+  - postTranslationKey: three-questions-disguised-as-one
+    date: 2026-12-29
+    status: published
+    focus: [Tech]
+    authorName: Marco Mariotti
   - title: Cosa non delego all'AI
     date: 2026-09-09
     status: planned
     focus: [Tech, Human, AI]
-    authorName: Marco Mariotti
-  - title: "Case study: 22s → 1.1s"
-    date: 2026-09-19
-    status: in-progress
-    focus: [Tech]
     authorName: Marco Mariotti
   - title: Il costo nascosto del codice che non hai scritto
     date: 2026-09-29
